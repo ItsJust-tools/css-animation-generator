@@ -1,0 +1,257 @@
+/* CSS Animation Generator — tool-specific styles.
+ * Loaded from tool-client.tsx (app shell CSS in globals.css stays read-only). */
+
+.anim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.anim-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0.75rem;
+  overflow-y: auto;
+  min-height: 100%;
+}
+
+.anim-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.anim-canvas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  flex: 1;
+  min-height: 0;
+}
+
+@media (max-width: 768px) {
+  .anim-canvas-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.anim-panel {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 0.75rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.anim-panel-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Live preview stage */
+.anim-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  border-radius: 10px;
+  border: 1px dashed var(--border);
+  background:
+    linear-gradient(45deg, var(--muted-bg) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--muted-bg) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--muted-bg) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--muted-bg) 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0px;
+  overflow: hidden;
+}
+
+.anim-preview-block {
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+/* Code output */
+.anim-code {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  white-space: pre;
+  overflow: auto;
+  max-height: 480px;
+  background: var(--muted-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  color: var(--foreground);
+  flex: 1;
+  min-height: 160px;
+}
+
+/* Sidebar field grid */
+.anim-field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.5rem;
+}
+
+.anim-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.anim-field-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.anim-input,
+.anim-select {
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 0.625rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-family: inherit;
+}
+
+.anim-input:focus-visible,
+.anim-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.anim-btn {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    color 0.15s,
+    transform 0.1s;
+  user-select: none;
+}
+
+.anim-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.anim-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.anim-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.anim-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.anim-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.anim-btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+
+.anim-btn-ghost {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Keyframe rows */
+.anim-keyframes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.anim-keyframe {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.anim-keyframe-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.anim-keyframe-head .anim-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  min-width: 2.25rem;
+}
+
+.anim-keyframe-head .anim-input {
+  flex: 1;
+}
+
+/* Touch targets: keep icon-only buttons at least 44x44 */
+.anim-btn-icon {
+  padding: 0.5rem;
+}
