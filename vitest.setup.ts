@@ -9,6 +9,21 @@ HTMLAnchorElement.prototype.click = function click(this: HTMLAnchorElement) {
   return originalClick.call(this);
 };
 
+// Stub URL object methods unconditionally: jsdom >=31 implements them against its own
+// Blob internals, but vitest exposes Node's Blob to test code, so the real methods throw
+// on the missing internal buffer. Exporter tests stub the canvas/Image plumbing, so the
+// fake URL string is never fetched.
+Object.defineProperty(URL, 'createObjectURL', {
+  value: () => 'blob:mock-object-url',
+  writable: true,
+  configurable: true,
+});
+Object.defineProperty(URL, 'revokeObjectURL', {
+  value: () => undefined,
+  writable: true,
+  configurable: true,
+});
+
 if (!Blob.prototype.text) {
   Object.defineProperty(Blob.prototype, 'text', {
     value: function text(this: Blob): Promise<string> {
